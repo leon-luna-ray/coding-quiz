@@ -11,10 +11,17 @@ const QuestionPanel = () => {
   return (
     <div>
       <p className='leading-[130%] !font-space text-[2rem] text-white tracking-[0.4px] font-[500] min-h-[100px]'>{currentQuestion.question}</p>
-      <Timer />
-      <div className="flex justify-center items-center pt-[]">
-        <p className={`${isCorrectResponse === null ? 'opacity-0' : 'opacity-100'} h2 transition-all-300`}>{resultText}</p>
-      </div>
+      {
+        isCorrectResponse === null ? (
+
+          <Timer />
+        ) : (
+
+          <div className="flex justify-center items-center ">
+            <p className={`${isCorrectResponse === null ? 'opacity-0' : 'opacity-100'} h2 transition-all-300`}>{resultText}</p>
+          </div>
+        )
+      }
     </div>
   );
 };

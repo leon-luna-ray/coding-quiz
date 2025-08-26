@@ -71,11 +71,7 @@ export const GameProvider = ({ children }) => {
         clearInterval(timerInterval);
     };
 
-    const resetGame = () => {
-        setScore(0);
-        setQuestionIndex(0);
-        setUserResponses([]);
-    };
+
     const handleAnswerSubmit = (userChoice) => {
         if (!currentQuestion) return;
         const correctKey = getCorrectAnswerKey(currentQuestion.correct_answers);
@@ -100,6 +96,12 @@ export const GameProvider = ({ children }) => {
         setQuestionIndex((prev) => prev + 1);
         startTimer();
     };
+    const resetGame = () => {
+        setScore(0);
+        setQuestionIndex(0);
+        setUserResponses([]);
+        resetTimer();
+    };
 
     // Effects
     useEffect(() => {
@@ -119,6 +121,7 @@ export const GameProvider = ({ children }) => {
                 resetGame();
                 const data = await fetchQuiz(10, 'code', 'easy', quizType.name);
                 setQuestions(data);
+                startTimer();
             } catch (error) {
                 console.error(error);
             } finally {
