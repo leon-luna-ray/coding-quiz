@@ -19,12 +19,15 @@ export const GameProvider = ({ children }) => {
     const location = useLocation();
 
     // State
+    let timerInterval;
+
     const [score, setScore] = useState(0);
     const [loading, setLoading] = useState(true);
     const [questions, setQuestions] = useState(null);
     const [questionIndex, setQuestionIndex] = useState(0);
     const [userResponses, setUserResponses] = useState([]);
-
+    const [timeLeft, setTimeLeft] = useState(3);
+    const [isTimeout, setIsTimeout] = useState(false);
     // Memo
     const quizType = useMemo(() => {
         const pathSegments = location.pathname.split('/');
@@ -49,29 +52,68 @@ export const GameProvider = ({ children }) => {
     const getCorrectAnswerKey = (answers) => Object.keys(answers).find(key => answers[key] === "true");
     const correctAnswerKey = currentQuestion ? getCorrectAnswerKey(currentQuestion.correct_answers) : null;
 
+
+
+    const startTimer = () => {
+        timerInterval = setInterval(() => {
+            setTimeLeft((prev) => prev - 1);
+        }, 1000);
+    };
+    const stopTimer = () => {
+        setIsTimeout(true);
+        clearInterval(timerInterval);
+        setTimeLeft(0);
+    };
+
+    const resetTimer = () => {
+        setTimeLeft(30);
+        setIsTimeout(false);
+        clearInterval(timerInterval);
+    };
+
+
     const handleAnswerSubmit = (userChoice) => {
         if (!currentQuestion) return;
         const correctKey = getCorrectAnswerKey(currentQuestion.correct_answers);
         const correctAnswer = currentQuestion.answers[correctKey];
-        const isCorrect = correctKey === userChoice;
+        const isCorrect = userChoice === null || isTimeout ? false : correctKey === userChoice;
         const response = {
             question: currentQuestion,
             userChoice: currentQuestion.answers[userChoice],
             correctAnswer,
             isCorrect,
+            isTimeout,
         };
         setUserResponses((prev) => [...prev, response]);
         if (isCorrect) setScore((prev) => prev + 1);
     };
-    const handleNextQuestion = () => setQuestionIndex((prev) => prev + 1);
-
+    const handleTimeout = () => {
+        if (!isTimeout) return;
+        handleAnswerSubmit(null);
+    }
+    const handleNextQuestion = () => {
+        resetTimer();
+        setQuestionIndex((prev) => prev + 1);
+        startTimer();
+    };
     const resetGame = () => {
         setScore(0);
         setQuestionIndex(0);
         setUserResponses([]);
+        resetTimer();
     };
 
-    // Lifecycle
+    // Effects
+    useEffect(() => {
+        if (timeLeft > 0) return;
+        stopTimer();
+    }, [timeLeft]);
+
+    useEffect(() => {
+        if (!isTimeout) return;
+        handleTimeout();
+    }, [isTimeout]);
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -79,6 +121,7 @@ export const GameProvider = ({ children }) => {
                 resetGame();
                 const data = await fetchQuiz(10, 'code', 'easy', quizType.name);
                 setQuestions(data);
+                startTimer();
             } catch (error) {
                 console.error(error);
             } finally {
@@ -97,6 +140,11 @@ export const GameProvider = ({ children }) => {
         isCorrectResponse,
         isResponded,
         correctAnswerKey,
+        timeLeft,
+        isTimeout,
+        startTimer,
+        stopTimer,
+        resetTimer,
         handleAnswerSubmit,
         handleNextQuestion,
     };
