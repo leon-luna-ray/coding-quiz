@@ -19,7 +19,7 @@ export const GameProvider = ({ children }) => {
     const location = useLocation();
 
     // State
-    let timerInterval;
+    const timerInterval = React.useRef(null);
 
     const [score, setScore] = useState(0);
     const [loading, setLoading] = useState(true);
@@ -55,20 +55,29 @@ export const GameProvider = ({ children }) => {
 
 
     const startTimer = () => {
-        timerInterval = setInterval(() => {
+        if (timerInterval.current) {
+            clearInterval(timerInterval.current);
+        }
+        timerInterval.current = setInterval(() => {
             setTimeLeft((prev) => prev - 1);
         }, 1000);
     };
     const stopTimer = () => {
         setIsTimeout(true);
-        clearInterval(timerInterval);
+        if (timerInterval.current) {
+            clearInterval(timerInterval.current);
+            timerInterval.current = null;
+        }
         setTimeLeft(0);
     };
 
     const resetTimer = () => {
         setTimeLeft(30);
         setIsTimeout(false);
-        clearInterval(timerInterval);
+        if (timerInterval.current) {
+            clearInterval(timerInterval.current);
+            timerInterval.current = null;
+        }
     };
 
 
