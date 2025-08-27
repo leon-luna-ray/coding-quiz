@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
+import React, { createContext, useContext, useEffect, useState, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { fetchQuiz } from '@/lib/api';
 
@@ -19,7 +19,7 @@ export const GameProvider = ({ children }) => {
     const location = useLocation();
 
     // State
-    const timerInterval = React.useRef(null);
+    const timerInterval = useRef(null);
 
     const [score, setScore] = useState(0);
     const [loading, setLoading] = useState(true);
