@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
+import React, { createContext, useContext, useEffect, useState, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { fetchQuiz } from '@/lib/api';
 
@@ -19,7 +19,7 @@ export const GameProvider = ({ children }) => {
     const location = useLocation();
 
     // State
-    let timerInterval;
+    const timerInterval = useRef(null);
 
     const [score, setScore] = useState(0);
     const [loading, setLoading] = useState(true);
@@ -55,20 +55,29 @@ export const GameProvider = ({ children }) => {
 
 
     const startTimer = () => {
-        timerInterval = setInterval(() => {
+        if (timerInterval.current) {
+            clearInterval(timerInterval.current);
+        }
+        timerInterval.current = setInterval(() => {
             setTimeLeft((prev) => prev - 1);
         }, 1000);
     };
     const stopTimer = () => {
         setIsTimeout(true);
-        clearInterval(timerInterval);
+        if (timerInterval.current) {
+            clearInterval(timerInterval.current);
+            timerInterval.current = null;
+        }
         setTimeLeft(0);
     };
 
     const resetTimer = () => {
         setTimeLeft(30);
         setIsTimeout(false);
-        clearInterval(timerInterval);
+        if (timerInterval.current) {
+            clearInterval(timerInterval.current);
+            timerInterval.current = null;
+        }
     };
 
 
