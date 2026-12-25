@@ -3,11 +3,12 @@ import { useGameContext } from '@/contexts/GameContext';
 import { LANGUAGE_ICONS } from '@/lib/languageIcons';
 
 const LoadingScreen = () => {
-  const { quizType } = useGameContext();
-  const icon = LANGUAGE_ICONS[quizType.slug] || '❓';
+  const { language } = useGameContext();
+  const icon = LANGUAGE_ICONS[language?.slug] || '❓';
 
+  // pointer-events-none keeps the header's home link clickable underneath
   return (
-    <div className='mx-auto flex justify-center items-center h-screen w-screen top-0 left-0 fixed flex-col-4'>
+    <div className='mx-auto flex justify-center items-center h-screen w-screen top-0 left-0 fixed flex-col-4 pointer-events-none'>
       <div className="flex justify-center w-full animate-pulse">
         <span
           style={{ fontSize: '4rem', fontFamily: 'inherit' }}

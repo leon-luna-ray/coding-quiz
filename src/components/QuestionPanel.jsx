@@ -1,32 +1,30 @@
-import DOMPurify from 'dompurify';
-import React, { useState } from 'react';
+import React from 'react';
 import { useGameContext } from '@/contexts/GameContext';
-
+import CodeText from '@/components/CodeText';
 import Timer from '@/components/Timer';
 
+const getResultText = ({ choice, isCorrect }) => {
+  if (choice === null) return 'Time\'s up!';
+  return isCorrect ? 'Correct!' : 'Incorrect';
+};
+
 const QuestionPanel = () => {
-  const { currentQuestion, isCorrectResponse, isTimeout } = useGameContext();
-
-  const sanitizedQuestion = DOMPurify.sanitize(currentQuestion.question);
-
-
-
-  const resultText = isTimeout ? 'Time\'s up!' : isCorrectResponse ? 'Correct!' : 'Incorrect';
+  const { question, questionNumber, questionCount, response, answer } = useGameContext();
 
   return (
-    <div>
-      <div className='question-text' dangerouslySetInnerHTML={{ __html: sanitizedQuestion }} />
-      {
-        isCorrectResponse === null ? (
-
-          <Timer />
-        ) : (
-
-          <div className="flex justify-center items-center ">
-            <p className={`${isCorrectResponse === null ? 'opacity-0' : 'opacity-100'} h2 transition-all-300`}>{resultText}</p>
-          </div>
-        )
-      }
+    <div className='flex-col-1'>
+      <p className='label-text text-white/70'>
+        {questionCount > 1 && `${questionNumber} of ${questionCount} · `}{question.difficulty}
+      </p>
+      <div className='question-text'><CodeText text={question.question} /></div>
+      {question.code && <pre className='code-block'><code>{question.code}</code></pre>}
+      {response ? (
+        <div className="flex justify-center items-center">
+          <p className='h2'>{getResultText(response)}</p>
+        </div>
+      ) : (
+        <Timer key={question.id} onTimeout={() => answer(null)} />
+      )}
     </div>
   );
 };
