@@ -1,18 +1,10 @@
 import axios from 'axios';
 
-export const fetchQuiz = async (limit, category, difficulty, type) => {
-    const queryParams = {
-        category: category,
-        limit: limit,
-        quizType: type,
-    };
+const api = axios.create({ baseURL: '/api', timeout: 15_000 });
 
-    try {
-        const response = await axios.get('/api/quiz', {
-            params: queryParams,
-        });
-        return response.data;
-    } catch (error) {
-        console.error(error);
-    }
+export const fetchDaily = async () => (await api.get('/daily')).data;
+
+export const fetchQuiz = async (language, recentIds) => {
+  const { data } = await api.get('/quiz', { params: { language, exclude: recentIds.join(',') } });
+  return data.questions;
 };

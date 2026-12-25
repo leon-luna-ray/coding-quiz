@@ -1,17 +1,35 @@
-import React, { useEffect, useState } from 'react'
-import { useGameContext } from '@/contexts/GameContext';
+import React, { useEffect, useRef, useState } from 'react';
 
-const Timer = () => {
-    const { timeLeft } = useGameContext();
+const SECONDS = 30;
 
-    return (
-        <div className="text-white text-center w-full">
-            <div className=''>
-                <div className="label-text">Timer</div>
-                <div className="time-left h4 !leading-[140%]">{timeLeft} s</div>
-            </div>
-        </div>
-    );
-}
+// Counts down to a fixed time, so it stays right when a background tab slows its timers.
+// It only exists while a question is waiting for an answer.
+const Timer = ({ onTimeout }) => {
+  const [timeLeft, setTimeLeft] = useState(SECONDS);
+  const timeoutHandler = useRef(onTimeout);
+
+  useEffect(() => {
+    timeoutHandler.current = onTimeout;
+  });
+
+  useEffect(() => {
+    const deadline = Date.now() + SECONDS * 1000;
+    const interval = setInterval(() => {
+      const left = Math.ceil((deadline - Date.now()) / 1000);
+      setTimeLeft(Math.max(left, 0));
+      if (left > 0) return;
+      clearInterval(interval);
+      timeoutHandler.current();
+    }, 200);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="text-white text-center w-full">
+      <div className="label-text">Timer</div>
+      <div className="time-left h4 !leading-[140%]">{timeLeft} s</div>
+    </div>
+  );
+};
 
 export default Timer;

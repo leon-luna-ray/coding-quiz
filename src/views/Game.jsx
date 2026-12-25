@@ -1,25 +1,42 @@
 import React from 'react';
+import { Navigate, useParams } from 'react-router';
+import { findLanguage } from '../../shared/languages.js';
 import { GameProvider, useGameContext } from '@/contexts/GameContext';
 import LoadingScreen from '@/views/LoadingScreen';
 import AnswerPanel from '@/components/AnswerPanel';
-import QuestionPanel from '@/components/QuestionPanel';
 import GameOver from '@/components/GameOver';
+import Header from '@/components/Header';
+import LoadError from '@/components/LoadError';
+import QuestionPanel from '@/components/QuestionPanel';
 
 const GameContent = () => {
-  const { loading, currentQuestion } = useGameContext();
+  const { phase } = useGameContext();
 
-  if (loading) return <LoadingScreen />;
-  if (!currentQuestion) return <GameOver />;
+  if (phase === 'loading') return <LoadingScreen />;
+  if (phase === 'error') return <LoadError />;
+  if (phase === 'finished') return <GameOver />;
 
   return (
     <div className="container flex-col-2 pt-[1.25rem] md:pt-[3rem]">
-      <QuestionPanel className='question-panel' />
-      <AnswerPanel className='answer-panel' />
+      <QuestionPanel />
+      <AnswerPanel />
     </div>
   );
 };
 
+const Game = () => {
+  const { slug } = useParams();
 
-const Game = () => <GameContent />;
+  if (slug && !findLanguage(slug)) return <Navigate to="/" replace />;
+
+  return (
+    <GameProvider key={slug ?? 'daily'} slug={slug}>
+      <Header />
+      <main className="w-full">
+        <GameContent />
+      </main>
+    </GameProvider>
+  );
+};
 
 export default Game;
