@@ -1,10 +1,10 @@
-# Quizcode 👨🏻‍💻
+# QuizCode 👨🏻‍💻
 
 **🚀 [Live Demo](https://quizcode.rayluna.dev)**
 
 ## Overview
 
-Quizcode is an interactive coding quiz that tests your programming knowledge across **31 programming languages**, from A(ssembly) to Z(ig)! Questions come from a saved question bank that **Google Gemini** adds to every day.
+QuizCode! is an interactive coding quiz that tests your programming knowledge across **31 programming languages**, from A(ssembly) to Z(ig)! Questions come from a saved question bank that **Google Gemini** adds to every day.
 
 A full-stack AI powered project showcasing modern web development practices, serverless architecture, and AI integration.
 
@@ -31,7 +31,7 @@ React client  ──►  Cloudflare Worker  ──►  D1 database (question ban
 - **Each evening** (Pacific time) a scheduled job asks Gemini for the next day's question, checks it, and saves it. The schedule runs four times so a failed call gets retried. If every try fails, an existing question is featured instead.
 - **The question of the day** changes at midnight Pacific, then stays in the bank for practice.
 - **The starting bank** has 20 questions per language: 7 easy, 7 medium and 6 hard.
-- **Seen questions and the daily result** are stored in the player's browser.
+- **Seen questions, the daily result and the last language picked** are stored in the player's browser.
 
 ### Supported Languages
 - **Systems**: C, C++, Rust, Go
@@ -65,8 +65,8 @@ React client  ──►  Cloudflare Worker  ──►  D1 database (question ban
 
 ## 📸 Screenshot
 
-![Quizcode](./src/assets/img/scn2.png)
-![Quizcode](./src/assets/img/scn1.png)
+![QuizCode!](./src/assets/img/scn2.png)
+![QuizCode!](./src/assets/img/scn1.png)
 
 ## 🚀 Getting Started
 
