@@ -108,7 +108,7 @@
     @apply bg-jsfuck text-black;
 }
 
-.btn.lisp {
+.btn.common-lisp {
     @apply bg-common-lisp;
 }
 
@@ -177,4 +177,59 @@
 .code-block,
 code {
     font-variant-ligatures: none;
+}
+
+.btn.gleam {
+    @apply bg-gleam text-black;
+}
+
+.btn.lolcode {
+    @apply bg-[#cc9900] text-black;
+}
+
+.btn.nim {
+    @apply bg-nim text-black;
+}
+
+.btn.odin {
+    @apply bg-odin text-black;
+}
+
+.btn.zig {
+    @apply bg-zig text-black;
+}
+
+.btn.language-box {
+    @apply flex items-center justify-between gap-3 px-4 border-[2px] border-white select-none;
+}
+
+.language-list {
+    @apply absolute z-10 inset-x-0 top-full mt-2 p-2 max-h-[min(20rem,40vh)] overflow-y-auto overscroll-contain rounded-lg border-[2px] border-white bg-slate;
+}
+
+.language-group {
+    @apply px-2 pt-3 pb-2 text-white/70;
+}
+
+.language-list > :first-child .language-group {
+    @apply pt-1;
+}
+
+.btn.language-option {
+    @apply flex items-center justify-between px-4 py-2 mb-2 text-[1.25rem] text-left;
+}
+
+/* Matches the text color, so it shows on both light and dark language colors */
+.btn.language-option[data-active] {
+    @apply outline-2 -outline-offset-4 outline-current;
+}
+
+/* Keep the box lined up with its list, and the options with each other */
+.btn.language-box:hover,
+.btn.language-option:hover {
+    scale: none;
+}
+
+.btn.language-option:hover {
+    box-shadow: none;
 }

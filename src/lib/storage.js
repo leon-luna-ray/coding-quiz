@@ -17,6 +17,11 @@ const write = (key, value) => {
   }
 };
 
+// The language last picked on the home page
+export const getLastLanguage = () => read('language', null);
+
+export const saveLastLanguage = (slug) => write('language', slug);
+
 // Newest first
 export const getRecentIds = (language) => read(`recent:${language}`, []);
 

@@ -83,7 +83,7 @@ describe('dates', () => {
     expect(nextDate('2027-12-31')).toBe('2028-01-01');
   });
 
-  it('gives every language a turn at each difficulty', () => {
+  it('gives every popular language a turn at each difficulty', () => {
     const topics = new Set();
     for (let date = '2027-01-01', i = 0; i < 45; i++, date = nextDate(date)) {
       const { language, difficulty } = dailyTopic(date);

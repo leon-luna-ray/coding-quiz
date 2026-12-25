@@ -49,7 +49,7 @@ export const createDailyQuestion = async ({ db, apiKey, now, isLastRun, generate
       .all();
     const [question] = await generate({
       apiKey,
-      language: language.label,
+      language: language.topic ?? language.label,
       counts: { [difficulty]: 1 },
       existing: rows.map((row) => [row.question, row.code].filter(Boolean).join(' ')),
     });

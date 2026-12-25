@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router';
-import { LANGUAGES, findLanguage } from '../../shared/languages.js';
+import { Link, useNavigate } from 'react-router';
+import { findLanguage } from '../../shared/languages.js';
 import { fetchDaily } from '@/lib/api';
-import { getDailyResult } from '@/lib/storage';
+import { getDailyResult, getLastLanguage, saveLastLanguage } from '@/lib/storage';
+import LanguageSelect from '@/components/LanguageSelect';
+
+const DEFAULT_LANGUAGE = 'javascript';
 
 const DailyLink = () => {
   const [daily, setDaily] = useState(null);
@@ -30,21 +33,36 @@ const DailyLink = () => {
   );
 };
 
+const PracticePicker = () => {
+  const navigate = useNavigate();
+  const [slug, setSlug] = useState(() => findLanguage(getLastLanguage())?.slug ?? DEFAULT_LANGUAGE);
+
+  const handleChange = (newSlug) => {
+    setSlug(newSlug);
+    saveLastLanguage(newSlug);
+  };
+
+  return (
+    <>
+      <h2 id='practice-label' className='label-text !leading-[300%] text-center'>Or practice a language</h2>
+      <div className='flex gap-4'>
+        <LanguageSelect value={slug} onChange={handleChange} labelledBy='practice-label' />
+        <button className='btn px-6 border-[2px] border-white' onClick={() => navigate(`/quiz/${slug}`)}>Start</button>
+      </div>
+    </>
+  );
+};
+
 const Start = () => {
   return (
     <main className='flex justify-center items-center min-h-[calc(100vh-126px)] max-w-[500px] mx-auto'>
       <div className='flex flex-col gap-y-[1rem] items-center justify-center border h-max p-[1rem] md:py-8 w-full'>
         <div>
-          <h1 className='h3'>CodingQuiz!</h1>
+          <h1 className='h3'>QuizCode!</h1>
         </div>
         <div className="flex flex-col w-full">
           <DailyLink />
-          <h2 className='label-text !leading-[300%] text-center'>Or practice a language</h2>
-          <div className='w-full grid grid-cols-3 gap-4'>
-            {LANGUAGES.map(({ slug, label }) => (
-              <Link key={slug} className={`btn !text-[1.1rem] sm:!text-[1.5rem] ${slug}`} to={`/quiz/${slug}`}>{label}</Link>
-            ))}
-          </div>
+          <PracticePicker />
         </div>
       </div>
     </main>
