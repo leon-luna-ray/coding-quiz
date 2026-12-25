@@ -3,7 +3,7 @@ import { useGameContext } from '@/contexts/GameContext';
 
 // Decorative: the question number and score are also shown as text
 const ProgressBar = () => {
-  const { questionCount, questionNumber, responses } = useGameContext();
+  const { question, questionCount, questionNumber, responses } = useGameContext();
   if (questionCount < 2) return null;
 
   const getState = (index) => {
@@ -12,7 +12,7 @@ const ProgressBar = () => {
   };
 
   return (
-    <div className='flex gap-1.5' aria-hidden='true'>
+    <div className={`flex gap-1.5 ${question.language}`} style={{ '--language': `var(--color-${question.language})` }} aria-hidden='true'>
       {Array.from({ length: questionCount }, (_, index) => (
         <span key={index} className={`progress-step ${getState(index)}`} />
       ))}

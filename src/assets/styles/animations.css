@@ -1,17 +1,26 @@
 .progress-step {
-    @apply h-1.5 flex-1 rounded-full bg-white/20 transition-all-300;
+    @apply h-2 flex-1 rounded-full bg-white/20 scale-y-50 transition-all-300;
 }
 
 .progress-step.current {
     @apply bg-white;
 }
 
-.progress-step.right {
-    @apply bg-[#5fc45c];
+/* --language is the color of the answer buttons */
+.progress-step.right,
+.progress-step.missed {
+    background-color: var(--language);
+    @apply scale-y-100;
 }
 
 .progress-step.missed {
-    @apply bg-swift;
+    @apply opacity-40;
+}
+
+/* Their buttons are dark with a light border too */
+.cobol .progress-step:is(.right, .missed),
+.brainfuck .progress-step:is(.right, .missed) {
+    @apply border-[1px] border-white/50;
 }
 
 .timer-bar {
