@@ -62,7 +62,7 @@
 }
 
 @utility zoom-in-out {
-  @apply transition-transform transform hover:scale-105 hover:cursor-pointer;
+  @apply transform hover:cursor-pointer motion-safe:transition-transform motion-safe:hover:scale-105;
 }
 
 @utility label-text {

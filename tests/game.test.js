@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gameReducer, getScore, initialGame } from '../src/lib/game.js';
+import { gameReducer, getScore, getStreak, initialGame } from '../src/lib/game.js';
 
 const questions = [{ id: 1, correctIndex: 2 }, { id: 2, correctIndex: 0 }];
 const play = (...actions) => actions.reduce(gameReducer, initialGame);
@@ -33,5 +33,16 @@ describe('gameReducer', () => {
 
   it('starts clean when a new quiz loads', () => {
     expect(play(loaded, answer(2), loaded)).toMatchObject({ phase: 'question', index: 0, responses: [] });
+  });
+});
+
+describe('getStreak', () => {
+  const withResults = (...results) => ({ responses: results.map((isCorrect) => ({ isCorrect })) });
+
+  it('counts correct answers since the last miss', () => {
+    expect(getStreak(withResults())).toBe(0);
+    expect(getStreak(withResults(true, true))).toBe(2);
+    expect(getStreak(withResults(true, false, true))).toBe(1);
+    expect(getStreak(withResults(true, false))).toBe(0);
   });
 });

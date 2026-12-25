@@ -7,7 +7,15 @@
 }
 
 .btn.disabled:not(.correct) {
-    @apply pointer-events-none opacity-50;
+    @apply bg-white/10 text-white/80;
+}
+
+.btn.disabled.missed {
+    @apply outline-2 outline-swift;
+}
+
+.btn.disabled.correct {
+    @apply outline-2 outline-offset-2 outline-white;
 }
 
 .btn.assembly {
@@ -15,7 +23,7 @@
 }
 
 .btn.basic {
-    @apply bg-basic;
+    @apply bg-basic text-black;
 }
 
 .btn.brainfuck {
@@ -39,7 +47,7 @@
 }
 
 .btn.csharp {
-    @apply bg-csharp;
+    @apply bg-csharp text-black;
 }
 
 .btn.csh {
@@ -81,7 +89,7 @@
 }
 
 .btn.go {
-    @apply bg-go;
+    @apply bg-go text-black;
 }
 
 .btn.haskell {
@@ -89,15 +97,15 @@
 }
 
 .btn.holyc {
-    @apply bg-holyc;
+    @apply bg-holyc text-black;
 }
 
 .btn.html {
-    @apply bg-html;
+    @apply bg-html text-black;
 }
 
 .btn.java {
-    @apply bg-java;
+    @apply bg-java text-black;
 }
 
 .btn.javascript {
@@ -109,7 +117,7 @@
 }
 
 .btn.common-lisp {
-    @apply bg-common-lisp;
+    @apply bg-common-lisp text-black;
 }
 
 .btn.objective-c {
@@ -133,19 +141,19 @@
 }
 
 .btn.rust {
-    @apply bg-rust;
+    @apply bg-rust text-black;
 }
 
 .btn.shakespeare {
-    @apply bg-shakespeare;
+    @apply bg-shakespeare text-black;
 }
 
 .btn.sql {
-    @apply bg-sql;
+    @apply bg-sql text-black;
 }
 
 .btn.swift {
-    @apply bg-swift;
+    @apply bg-swift text-black;
 }
 
 .btn.typescript {

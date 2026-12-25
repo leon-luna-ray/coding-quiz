@@ -4,9 +4,6 @@ import { useGameContext } from '@/contexts/GameContext';
 
 const Header = () => {
   const { isDaily, language, score } = useGameContext();
-  const status = isDaily
-    ? ['Daily', language?.label]
-    : [language.label, `Score ${score}`];
 
   return (
     <header>
@@ -14,7 +11,12 @@ const Header = () => {
         <Link to='/' className="hover:no-underline flex gap-[0.5rem] items-center">
           <p>QuizCode!</p>
         </Link>
-        <p className='text-[0.875rem] md:text-[1.5rem] whitespace-nowrap tracking-[0.5px]'>{status.filter(Boolean).join(' | ')}</p>
+        <p className='text-[0.875rem] md:text-[1.5rem] whitespace-nowrap tracking-[0.5px]'>
+          {isDaily ?
+            ['Daily', language?.label].filter(Boolean).join(' | ') :
+            <>{language.label} | Score <span key={score} className={score ? 'pop inline-block' : ''}>{score}</span></>
+          }
+        </p>
       </div>
     </header>
   );

@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useReducer, useState } from 'react';
 import { findLanguage } from '../../shared/languages.js';
 import { fetchDaily, fetchQuiz } from '@/lib/api';
-import { gameReducer, getScore, initialGame } from '@/lib/game';
+import { gameReducer, getScore, getStreak, initialGame } from '@/lib/game';
 import { addRecentId, getDailyResult, getRecentIds, saveDailyResult } from '@/lib/storage';
 
 const GameContext = createContext();
@@ -63,7 +63,9 @@ export const GameProvider = ({ slug, children }) => {
     questionNumber: game.index + 1,
     questionCount: game.questions.length,
     response,
+    responses: game.responses,
     score: getScore(game),
+    streak: getStreak(game),
     answer,
     next: () => dispatch({ type: 'next' }),
     restart: () => {

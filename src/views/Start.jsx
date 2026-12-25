@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { findLanguage } from '../../shared/languages.js';
 import { fetchDaily } from '@/lib/api';
 import { getDailyResult, getLastLanguage, saveLastLanguage } from '@/lib/storage';
+import { usePageTitle } from '@/hooks/usePageTitle';
 import LanguageSelect from '@/components/LanguageSelect';
 
 const DEFAULT_LANGUAGE = 'javascript';
@@ -54,6 +55,8 @@ const PracticePicker = () => {
 };
 
 const Start = () => {
+  usePageTitle('QuizCode! | Coding quizzes in 31 languages');
+
   return (
     <main className='flex justify-center items-center min-h-[calc(100vh-126px)] max-w-[500px] mx-auto'>
       <div className='flex flex-col gap-y-[1rem] items-center justify-center border h-max p-[1rem] md:py-8 w-full'>
