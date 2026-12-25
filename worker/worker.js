@@ -1,46 +1,66 @@
 import { sampleResponse } from "./utls/sample";
 
+const MAX_QUESTIONS = 10;
+const DIFFICULTIES = ['', 'easy', 'medium', 'hard'];
+
+// Lowercase quiz names, as sent by the client (see formatQuizName in GameContext.jsx)
+const QUIZ_TYPES = new Set([
+  'assembly', 'basic', 'brainfuck', 'c', 'c#', 'c++', 'clojure', 'cobol',
+  'common-lisp', 'csh', 'css', 'elixir', 'elm', 'emojicode', 'erlang', 'false',
+  'fortran', 'fsharp', 'go', 'haskell', 'holyc', 'html', 'java', 'javascript',
+  'jsfuck', 'objective-c', 'omgrofl', 'pascal', 'php', 'python', 'rust',
+  'shakespeare', 'sql', 'swift', 'typescript',
+]);
+
 export default {
   async fetch(request, env, ctx) {
-    const allowedOriginsString = env.ALLOWED_ORIGINS || 'http://localhost:5173';
-    const allowedOrigins = allowedOriginsString.split(',');
+    const url = new URL(request.url);
 
-    const origin = request.headers.get('Origin');
-    const isAllowedOrigin = allowedOrigins.includes(origin);
-
-    const corsHeaders = {
-      'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': isAllowedOrigin ? origin : null,
-    };
-
-    if (request.method === 'OPTIONS') {
-      return handleOptions(request, isAllowedOrigin, origin);
+    if (url.pathname !== '/api/quiz') {
+      return new Response('Not found', { status: 404 });
     }
 
     if (request.method !== 'GET') {
       return new Response('Expected GET request', {
         status: 405,
-        headers: corsHeaders,
+        headers: { Allow: 'GET' },
       });
     }
 
     // Parse query parameters
-    const url = new URL(request.url);
-    const limit = url.searchParams.get('limit') || '10';
+    const limit = Number(url.searchParams.get('limit') || MAX_QUESTIONS);
     const difficulty = url.searchParams.get('difficulty') || '';
     const quizType = url.searchParams.get('quizType') || null;
     const mock = false;
 
     if (mock) {
-      return new Response(JSON.stringify(sampleResponse), {
-        headers: corsHeaders,
-      });
+      return Response.json(sampleResponse);
     }
 
-    if (!quizType || quizType === 'defaultType' || quizType === 'DefaultType') {
-      return new Response('Quiz type is required', {
-        status: 400,
-        headers: corsHeaders,
+    if (!quizType) {
+      return new Response('Quiz type is required', { status: 400 });
+    }
+
+    if (!QUIZ_TYPES.has(quizType.toLowerCase())) {
+      return new Response('Unsupported quiz type', { status: 400 });
+    }
+
+    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_QUESTIONS) {
+      return new Response(`Limit must be between 1 and ${MAX_QUESTIONS}`, { status: 400 });
+    }
+
+    if (!DIFFICULTIES.includes(difficulty)) {
+      return new Response('Unsupported difficulty', { status: 400 });
+    }
+
+    const { success } = await env.QUIZ_RATE_LIMITER.limit({
+      key: request.headers.get('CF-Connecting-IP') || 'unknown',
+    });
+
+    if (!success) {
+      return new Response('Too many requests, try again in a minute', {
+        status: 429,
+        headers: { 'Retry-After': '60' },
       });
     }
 
@@ -49,7 +69,6 @@ export default {
     if (!geminiApiKey) {
       return new Response('API key not configured', {
         status: 500,
-        headers: corsHeaders,
       });
     }
 
@@ -93,7 +112,6 @@ export default {
         console.error("Gemini API Error:", errorText);
         return new Response(`Gemini API Error: ${errorText}`, {
           status: geminiResponse.status,
-          headers: corsHeaders,
         });
       }
 
@@ -102,43 +120,14 @@ export default {
       const jsonText = text.replace(/```json/g, '').replace(/```/g, '').trim();
 
       return new Response(jsonText, {
-        headers: {
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': isAllowedOrigin ? origin : null,
-        }
+        headers: { 'Content-Type': 'application/json' },
       });
 
     } catch (error) {
       console.error("Worker Error:", error);
       return new Response('An internal error occurred', {
         status: 500,
-        headers: corsHeaders,
       });
     }
   },
 };
-
-function handleOptions(request, isAllowedOrigin, origin) {
-  if (
-    request.headers.get('Origin') !== null &&
-    request.headers.get('Access-Control-Request-Method') !== null &&
-    request.headers.get('Access-Control-Request-Headers') !== null
-  ) {
-    // Handle CORS preflight requests.
-    const headers = {
-      'Access-Control-Allow-Origin': isAllowedOrigin ? origin : null,
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    };
-
-    return new Response(null, {
-      headers,
-    });
-  } else {
-    return new Response(null, {
-      headers: {
-        Allow: 'GET, OPTIONS',
-      },
-    });
-  }
-}

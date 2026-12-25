@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useMemo, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 import { fetchQuiz } from '@/lib/api';
 
 const GameContext = createContext();
@@ -124,21 +124,32 @@ export const GameProvider = ({ children }) => {
     }, [isTimeout]);
 
     useEffect(() => {
+        // Set when the user leaves this quiz, so a late response is ignored
+        let ignore = false;
+
         const fetchData = async () => {
             try {
-                setLoading(true);
-                resetGame();
                 const data = await fetchQuiz(10, 'code', 'easy', quizType.name);
+                if (ignore) return;
                 setQuestions(data);
-                startTimer();
+                if (data) startTimer();
             } catch (error) {
                 console.error(error);
             } finally {
-                setLoading(false);
+                if (!ignore) setLoading(false);
             }
         };
-        fetchData();
-    }, [quizType.name]);
+
+        setLoading(true);
+        setQuestions(null);
+        resetGame();
+        // No quiz is open on the home page
+        if (quizType.slug !== 'unknown') fetchData();
+
+        return () => {
+            ignore = true;
+        };
+    }, [quizType.slug]);
 
     const value = {
         score,

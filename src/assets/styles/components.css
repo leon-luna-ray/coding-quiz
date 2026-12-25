@@ -153,5 +153,13 @@
 }
 
 .language-icon {
-  @apply font-jetbrains !text-[12rem] !font-bold;
+    @apply font-jetbrains !text-[12rem] !font-bold;
+}
+
+.question-text {
+    @apply leading-[130%] !font-space text-[2rem] text-white tracking-[0.4px] font-[500] min-h-[100px];
+}
+
+.question-text code {
+    @apply font-jetbrains bg-gray-200/20 text-white px-1 rounded leading-[140%];
 }

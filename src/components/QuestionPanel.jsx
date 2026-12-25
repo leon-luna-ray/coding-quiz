@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import React, { useState } from 'react';
 import { useGameContext } from '@/contexts/GameContext';
 
@@ -6,11 +7,15 @@ import Timer from '@/components/Timer';
 const QuestionPanel = () => {
   const { currentQuestion, isCorrectResponse, isTimeout } = useGameContext();
 
+  const sanitizedQuestion = DOMPurify.sanitize(currentQuestion.question);
+
+
+
   const resultText = isTimeout ? 'Time\'s up!' : isCorrectResponse ? 'Correct!' : 'Incorrect';
 
   return (
     <div>
-      <p className='leading-[130%] !font-space text-[2rem] text-white tracking-[0.4px] font-[500] min-h-[100px]'>{currentQuestion.question}</p>
+      <div className='question-text' dangerouslySetInnerHTML={{ __html: sanitizedQuestion }} />
       {
         isCorrectResponse === null ? (
 

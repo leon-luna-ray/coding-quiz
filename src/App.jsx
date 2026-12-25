@@ -1,6 +1,6 @@
 // Import necessary dependencies
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import Start from '@/views/Start';
 import Game from '@/views/Game';
 import Header from '@/components/Header';
@@ -31,7 +31,9 @@ const App = () => {
               <Route path="/quiz/php" element={<Game />} />
               <Route path="/quiz/python" element={<Game />} />
               <Route path="/quiz/rust" element={<Game />} />
+              <Route path="/quiz/sql" element={<Game />} />
               <Route path="/quiz/swift" element={<Game />} />
+              <Route path="/quiz/typescript" element={<Game />} />
               <Route path="/quiz/clojure" element={<Game />} />
               <Route path="/quiz/elixir" element={<Game />} />
               <Route path="/quiz/elm" element={<Game />} />
