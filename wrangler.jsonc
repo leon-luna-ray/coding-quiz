@@ -1,36 +1,50 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "coding-quiz-worker",
-  "main": "./worker/worker.js",
-  "compatibility_date": "2026-12-17",
-  "workers_dev": true,
-  "preview_urls": false,
-  "assets": {
-    // Serve index.html for client-side routes such as /quiz/python
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
-  },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "coding-quiz"
-    }
-  ],
-  // Evenings in Pacific time. Each run after the first success does nothing.
-  "triggers": {
-    "crons": ["0 3-6 * * *"]
-  },
-  // Per visitor IP: 30 requests a minute
-  "ratelimits": [
-    {
-      "name": "QUIZ_RATE_LIMITER",
-      "namespace_id": "1001",
-      "simple": { "limit": 30, "period": 60 }
-    }
-  ],
-  "observability": {
-    "logs": {
-      "enabled": true
-    }
-  }
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "coding-quiz-worker",
+	"main": "./worker/worker.js",
+	"compatibility_date": "2026-12-17",
+	"routes": [
+		{
+			"pattern": "quizcode.rayluna.dev",
+			"custom_domain": true
+		}
+	],
+	"workers_dev": true,
+	"preview_urls": false,
+	"assets": {
+		// Serve index.html for client-side routes such as /quiz/python
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "coding-quiz",
+			"database_id": "2d594d12-094d-4e2e-aea4-f93e46902069"
+		}
+	],
+	// Evenings in Pacific time. Each run after the first success does nothing.
+	"triggers": {
+		"crons": [
+			"0 3-6 * * *"
+		]
+	},
+	// Per visitor IP: 30 requests a minute
+	"ratelimits": [
+		{
+			"name": "QUIZ_RATE_LIMITER",
+			"namespace_id": "1001",
+			"simple": {
+				"limit": 30,
+				"period": 60
+			}
+		}
+	],
+	"observability": {
+		"logs": {
+			"enabled": true
+		}
+	}
 }

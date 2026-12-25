@@ -108,7 +108,7 @@
     @apply bg-jsfuck text-black;
 }
 
-.btn.lisp {
+.btn.common-lisp {
     @apply bg-common-lisp;
 }
 
@@ -177,4 +177,28 @@
 .code-block,
 code {
     font-variant-ligatures: none;
+}
+
+.btn.gleam {
+    @apply bg-gleam text-black;
+}
+
+.btn.lolcode {
+    @apply bg-[#cc9900] text-black;
+}
+
+.btn.nim {
+    @apply bg-nim text-black;
+}
+
+.btn.odin {
+    @apply bg-odin text-black;
+}
+
+.btn.zig {
+    @apply bg-zig text-black;
+}
+
+.language-select {
+    @apply flex-1 min-w-0 px-4 py-4 rounded-lg border-[2px] border-white bg-slate text-white text-[1.1rem] cursor-pointer;
 }

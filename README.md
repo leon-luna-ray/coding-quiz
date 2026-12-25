@@ -1,19 +1,19 @@
-# Coding Quiz 👨🏻‍💻
+# Quizcode 👨🏻‍💻
 
-**🚀 [Live Demo](https://coding-quiz-worker.leon-luna-ray.workers.dev)**
+**🚀 [Live Demo](https://quizcode.rayluna.dev)**
 
 ## Overview
 
-An interactive coding quiz application that tests your programming knowledge across **15 different programming languages**! Questions come from a saved question bank that **Google Gemini** adds to every day.
+Quizcode is an interactive coding quiz that tests your programming knowledge across **31 programming languages**, from A(ssembly) to Z(ig)! Questions come from a saved question bank that **Google Gemini** adds to every day.
 
 A full-stack AI powered project showcasing modern web development practices, serverless architecture, and AI integration.
 
 ## Key Features
 
-- **Question of the Day**: One new question each day, the same for everyone, with the language rotating daily
+- **Question of the Day**: One new question each day, the same for everyone, rotating through the 15 most popular languages
 - **Practice Quizzes**: 10 questions in the language you pick, from easy to hard, favoring ones you haven't seen
 - **AI-Written Question Bank**: Gemini writes the questions ahead of time, so quizzes load right away
-- **Multi-Language Support**: 15 programming languages including JavaScript, Python, Java, C++, Rust, Elixir, and more
+- **Multi-Language Support**: 31 programming languages, including popular, new, vintage and esoteric ones
 - **Real-time Scoring**: Instant feedback and score tracking throughout the quiz
 - **Responsive Design**: Optimized for desktop and mobile devices using TailwindCSS
 - **Serverless Architecture**: A single Cloudflare Worker serves both the site and the API
@@ -38,6 +38,9 @@ React client  ──►  Cloudflare Worker  ──►  D1 database (question ban
 - **Web**: JavaScript, TypeScript, HTML, CSS, PHP  
 - **General Purpose**: Python, Java, C#, Swift
 - **Specialized**: SQL, Elixir
+- **New**: Gleam, Nim, Odin, Zig
+- **Vintage**: Assembly, BASIC, COBOL, Common Lisp, Fortran, Pascal
+- **Esoteric**: Brainfuck, Emojicode, HolyC, JSFuck, LOLCODE, Shakespeare
 
 ## Technical Implementation
 
@@ -62,8 +65,8 @@ React client  ──►  Cloudflare Worker  ──►  D1 database (question ban
 
 ## 📸 Screenshot
 
-![Coding Quiz Application](./src/assets/img/scn2.png)
-![Coding Quiz Application](./src/assets/img/scn1.png)
+![Quizcode](./src/assets/img/scn2.png)
+![Quizcode](./src/assets/img/scn1.png)
 
 ## 🚀 Getting Started
 
@@ -110,7 +113,7 @@ To run the nightly job locally, start the app and open `http://localhost:5173/cd
 |---|---|
 | `pnpm test` | Runs the tests |
 | `pnpm preview` | Runs the production build locally |
-| `pnpm seed` | Writes a starting question bank to `migrations/0002_seed.sql` |
+| `pnpm seed <migration name> <slug...>` | Writes 20 questions per language to a new migration. Review them before committing. |
 
 ## 🔧 Technologies
 
@@ -158,23 +161,6 @@ coding-quiz/
 └── package.json
 ```
 
-## Deployment
-
-Pushing to `main` runs the tests, updates the database, and deploys the site and API to the `coding-quiz-worker` Cloudflare Worker with [GitHub Actions](./.github/workflows/deploy.yml). You can also run the workflow by hand from the **Actions** tab.
-
-The database is created once with `npx wrangler d1 create coding-quiz`. Its ID goes in `wrangler.jsonc` as `database_id`.
-
-The GitHub repo needs a `production` environment (**Settings → Environments**) with:
-
-| Type | Name | Value |
-|---|---|---|
-| Secret | `CLOUDFLARE_API_TOKEN` | API token with **Workers Scripts: Edit** and **D1: Edit** |
-| Variable | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
-
-The Worker itself needs `GOOGLE_GEMINI_API_KEY` set as a secret in the Cloudflare dashboard, under **Settings → Variables and Secrets**. Secrets are kept between deploys.
-
-To deploy from your machine instead, run `pnpm run deploy`.
-
 ## License
 
 This project is licensed under the [MIT](https://opensource.org/licenses/MIT) license.
@@ -196,5 +182,5 @@ If you found this project helpful, please consider giving it a star on GitHub!
 
 ## Links
 
-- [Live Demo](https://coding-quiz-worker.leon-luna-ray.workers.dev)
+- [Live Demo](https://quizcode.rayluna.dev)
 - [Project Repository](https://github.com/leon-luna-ray/coding-quiz)
