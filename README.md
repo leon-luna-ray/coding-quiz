@@ -1,9 +1,5 @@
 # Coding Quiz 👨🏻‍💻
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/deb25954-fa4f-400f-8261-e10a5dac0572/deploy-status)](https://app.netlify.com/sites/coding-quiz-rldev/deploys)
-
-**🚀 [Live Demo](https://coding-quiz-rldev.netlify.app/)**
-
 ## Overview
 
 An interactive coding quiz application that tests your programming knowledge across **15 different programming languages**! This project leverages **Google AI Studio (Gemini 2.5 Flash)** to dynamically generate unlimited, contextual quiz questions for each programming language.
@@ -16,7 +12,7 @@ A full-stack AI powered project showcasing modern web development practices, ser
 - **Multi-Language Support**: 15 programming languages including JavaScript, Python, Java, C++, Rust, Elixir, and more
 - **Real-time Scoring**: Instant feedback and score tracking throughout the quiz
 - **Responsive Design**: Optimized for desktop and mobile devices using TailwindCSS
-- **Serverless Architecture**: Cloudflare Workers backend for scalable, edge-deployed API
+- **Serverless Architecture**: A single Cloudflare Worker serves both the site and the API
 - **Modern Tech Stack**: React 19, Vite, React Router, and Context API
 
 ## How It Works
@@ -52,7 +48,7 @@ A full-stack AI powered project showcasing modern web development practices, ser
 - **Build Tool**: Vite for fast development and optimized builds
 - **Backend**: Cloudflare Workers for serverless API deployment
 - **AI Integration**: Google Gemini 2.5 Flash via REST API
-- **Hosting**: Netlify (Frontend) + Cloudflare Workers (Backend)
+- **Hosting**: Cloudflare Workers (static assets + API in one Worker)
 
 ## Table of Contents
 
@@ -61,22 +57,21 @@ A full-stack AI powered project showcasing modern web development practices, ser
 - [Technologies](#technologies)
 - [Project Structure](#project-structure)
 - [Deployment](#deployment)
-- [Future Enhancements](#future-enhancements)
 - [License](#license)
 - [Contact](#contact)
 
 ## 📸 Screenshot
 
-![Coding Quiz Application](./client/src/assets/img/scn2.png)
-![Coding Quiz Application](./client/src/assets/img/scn1.png)
+![Coding Quiz Application](./src/assets/img/scn2.png)
+![Coding Quiz Application](./src/assets/img/scn1.png)
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+ 
-- npm or pnpm
+- Node.js 26 (see `.nvmrc`)
+- pnpm
 - Google AI Studio API Key
-- Cloudflare Workers account (for backend deployment)
+- Cloudflare account (for deployment)
 
 ### Local Development
 
@@ -86,28 +81,24 @@ A full-stack AI powered project showcasing modern web development practices, ser
    cd coding-quiz
    ```
 
-2. **Setup Frontend**
+2. **Install dependencies**
    ```bash
-   cd client
+   nvm use
    pnpm install
-   cp .env.example .env
-   # Add your worker URL to .env
+   ```
+
+3. **Add your Google AI Studio API key**
+   ```bash
+   echo "GOOGLE_GEMINI_API_KEY=your_api_key_here" > .dev.vars
+   ```
+
+4. **Start the app**
+   ```bash
    pnpm dev
    ```
+   The site and the API (`/api/quiz`) both run at `http://localhost:5173`.
 
-3. **Setup Backend Worker**
-   ```bash
-   cd ../worker
-   npm install
-   # Configure your Google AI Studio API key in .dev.vars
-   echo "GOOGLE_GEMINI_API_KEY=your_api_key_here" > .dev.vars
-   echo "ALLOWED_ORIGINS=http://localhost:5173" >> .dev.vars
-   npm run dev
-   ```
-
-4. **Access the application**
-   - Frontend: `http://localhost:5173`
-   - Worker: `http://localhost:8787`
+To test the production build locally, run `pnpm preview`.
 
 ## 🔧 Technologies
 
@@ -124,8 +115,8 @@ A full-stack AI powered project showcasing modern web development practices, ser
 - **Wrangler** - Cloudflare Workers development tool
 
 ### Development & Deployment
-- **Netlify** - Frontend hosting and CI/CD
-- **Cloudflare** - Global CDN and Workers platform
+- **Cloudflare Workers** - Hosting for the site and API
+- **GitHub Actions** - Deploys on push to `main`
 - **Git** - Version control
 - **Environment Variables** - Secure configuration management
 
@@ -133,25 +124,35 @@ A full-stack AI powered project showcasing modern web development practices, ser
 
 ```
 coding-quiz/
-├── client/                 # React frontend application
-│   ├── src/
-│   │   ├── components/     # Reusable UI components
-│   │   ├── contexts/       # React Context providers  
-│   │   ├── views/          # Page-level components
-│   │   ├── lib/           # Utility functions and API calls
-│   │   ├── assets/        # Static assets and styles
-│   │   └── App.jsx        # Main application component
-│   ├── package.json       # Frontend dependencies
-│   └── vite.config.mjs    # Vite configuration
-│
-├── worker/                # Cloudflare Workers backend
-│   ├── src/
-│   │   └── worker.js      # Main worker logic and AI integration
-│   ├── wrangler.toml      # Worker deployment configuration
-│   └── package.json       # Worker dependencies
-│
-└── README.md              # Project documentation
+├── src/                   # React frontend
+│   ├── components/        # Reusable UI components
+│   ├── contexts/          # React Context providers
+│   ├── views/             # Page-level components
+│   ├── lib/               # Utility functions and API calls
+│   ├── assets/            # Static assets and styles
+│   └── App.jsx            # Main application component
+├── worker/
+│   └── worker.js          # API (/api/quiz) and AI integration
+├── index.html
+├── vite.config.mjs        # Vite configuration
+├── wrangler.jsonc         # Cloudflare Worker configuration
+└── package.json
 ```
+
+## Deployment
+
+Pushing to `main` deploys the site and API to the `coding-quiz-worker` Cloudflare Worker with [GitHub Actions](./.github/workflows/deploy.yml). You can also run the workflow by hand from the **Actions** tab.
+
+The GitHub repo needs a `production` environment (**Settings → Environments**) with:
+
+| Type | Name | Value |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | API token that can edit Workers |
+| Variable | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+
+The Worker itself needs `GOOGLE_GEMINI_API_KEY` set as a secret in the Cloudflare dashboard, under **Settings → Variables and Secrets**. Secrets are kept between deploys.
+
+To deploy from your machine instead, run `pnpm run deploy`.
 
 ## License
 
@@ -173,7 +174,5 @@ If you have any questions about the project, want to collaborate, or just want t
 If you found this project helpful, please consider giving it a star on GitHub!
 
 ## Links
-
-- [Deployed Project](https://leon-luna-ray.github.io/coding-quiz/)
 
 - [Project Repository](https://github.com/leon-luna-ray/coding-quiz)

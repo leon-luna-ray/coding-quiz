@@ -172,3 +172,11 @@ dist
 
 .dev.vars
 .wrangler/
+
+
+# Cloudflare
+.dev.vars*
+.wrangler
+
+# macOS
+.DS_Store
