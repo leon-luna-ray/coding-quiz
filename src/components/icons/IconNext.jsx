@@ -12,6 +12,7 @@ const IconNext = () => {
       strokeLinejoin="round"
       width="24"
       height="24"
+      aria-hidden="true"
     >
       {/* Right arrow */}
       <path d="M5 12h14M13 6l6 6-6 6" />

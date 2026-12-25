@@ -1,6 +1,12 @@
 # QuizCode 👨🏻‍💻
 
-**🚀 [Live Demo](https://quizcode.rayluna.dev)**
+[![Deploy](https://github.com/leon-luna-ray/quizcode/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/leon-luna-ray/quizcode/actions/workflows/deploy.yml)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fquizcode.rayluna.app&label=website)](https://quizcode.rayluna.app/)
+[![Last commit](https://img.shields.io/github/last-commit/leon-luna-ray/quizcode/main)](https://github.com/leon-luna-ray/quizcode/commits/main)
+[![Node version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fleon-luna-ray%2Fquizcode%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&color=339933)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://opensource.org/licenses/MIT)
+
+[🚀 https://quizcode.rayluna.app/](https://quizcode.rayluna.app/)
 
 ## Overview
 
@@ -65,8 +71,8 @@ React client  ──►  Cloudflare Worker  ──►  D1 database (question ban
 
 ## 📸 Screenshot
 
-![QuizCode!](./src/assets/img/scn2.png)
-![QuizCode!](./src/assets/img/scn1.png)
+![Home page with the question of the day and a language to practice](./docs/images/home.png)
+![A JavaScript question with four answers](./docs/images/question.png)
 
 ## 🚀 Getting Started
 
@@ -80,8 +86,8 @@ React client  ──►  Cloudflare Worker  ──►  D1 database (question ban
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/leon-luna-ray/coding-quiz.git
-   cd coding-quiz
+   git clone https://github.com/leon-luna-ray/quizcode.git
+   cd quizcode
    ```
 
 2. **Install dependencies**
@@ -139,7 +145,7 @@ To run the nightly job locally, start the app and open `http://localhost:5173/cd
 ## 📁 Project Structure
 
 ```
-coding-quiz/
+quizcode/
 ├── src/                   # React frontend
 │   ├── components/        # Reusable UI components
 │   ├── contexts/          # React Context providers
@@ -155,6 +161,8 @@ coding-quiz/
 ├── migrations/            # Database tables and starting questions
 ├── scripts/seed.mjs       # Generates the starting questions
 ├── tests/
+├── public/                # Icons, share card and manifest
+├── docs/images/           # README screenshots and old versions
 ├── index.html
 ├── vite.config.mjs        # Vite configuration
 ├── wrangler.jsonc         # Cloudflare Worker configuration
@@ -164,7 +172,6 @@ coding-quiz/
 ## License
 
 This project is licensed under the [MIT](https://opensource.org/licenses/MIT) license.
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ## Contact
 
@@ -173,8 +180,8 @@ This project is licensed under the [MIT](https://opensource.org/licenses/MIT) li
 If you have any questions about the project, want to collaborate, or just want to connect:
 
 - **Email**: leon.luna.ray@gmail.com
-- **GitHub**: [leon-luna-ray](https://github.com/leon-luna-ray)
-- **Portfolio**: [https://www.rayluna.dev](https://www.rayluna.dev)
+- **GitHub**: [leon-luna-ray](https://github.com/leon-luna-ray/)
+- **Portfolio**: [https://www.rayluna.dev/](https://www.rayluna.dev/)
 
 ---
 
@@ -182,5 +189,5 @@ If you found this project helpful, please consider giving it a star on GitHub!
 
 ## Links
 
-- [Live Demo](https://quizcode.rayluna.dev)
-- [Project Repository](https://github.com/leon-luna-ray/coding-quiz)
+- Live site: [https://quizcode.rayluna.app/](https://quizcode.rayluna.app/)
+- Repo: [https://github.com/leon-luna-ray/quizcode/](https://github.com/leon-luna-ray/quizcode/)

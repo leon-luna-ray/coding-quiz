@@ -1,0 +1,141 @@
+.progress-step {
+    @apply h-2 flex-1 rounded-full bg-white/20 scale-y-50 transition-all-300;
+}
+
+.progress-step.current {
+    @apply bg-white;
+}
+
+/* --language is the color of the answer buttons */
+.progress-step.right,
+.progress-step.missed {
+    background-color: var(--language);
+    @apply scale-y-100;
+}
+
+.progress-step.missed {
+    @apply opacity-40;
+}
+
+/* Their buttons are dark with a light border too */
+.cobol .progress-step:is(.right, .missed),
+.brainfuck .progress-step:is(.right, .missed) {
+    @apply border-[1px] border-white/50;
+}
+
+.timer-bar {
+    @apply h-2 w-full max-w-[20rem] mx-auto mt-2 rounded-full bg-white/20 overflow-hidden;
+}
+
+.timer-bar span {
+    @apply block h-full rounded-full bg-white origin-left motion-safe:transition-transform motion-safe:duration-1000 ease-linear;
+}
+
+.timer.urgent .timer-bar span {
+    @apply bg-swift;
+}
+
+.confetti {
+    @apply hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .btn:active {
+        scale: 0.96;
+    }
+
+    .question-in {
+        animation: question-in 0.4s ease-out backwards;
+    }
+
+    .answer-in {
+        animation: answer-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+        animation-delay: calc(var(--index) * 70ms + 100ms);
+    }
+
+    .pop {
+        animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    }
+
+    .btn.correct {
+        animation: correct 0.6s ease-out;
+    }
+
+    .btn.missed,
+    .shake {
+        animation: shake 0.45s ease-in-out;
+    }
+
+    .timer.urgent .time-left {
+        animation: tick 1s ease-out infinite;
+    }
+
+    .confetti {
+        @apply fixed inset-0 z-20 block overflow-hidden pointer-events-none font-jetbrains font-bold;
+    }
+
+    .confetti span {
+        @apply absolute left-1/2 top-[40%] whitespace-nowrap;
+        animation: burst 1.2s cubic-bezier(0.15, 0.8, 0.4, 1) both;
+    }
+}
+
+@keyframes question-in {
+    from {
+        opacity: 0;
+        transform: translateX(1rem);
+    }
+}
+
+@keyframes answer-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem) scale(0.92);
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
+
+@keyframes correct {
+    30% {
+        transform: scale(1.07);
+        box-shadow: 0 0 2.5rem 0 #fff;
+    }
+}
+
+@keyframes shake {
+    20%, 60% {
+        transform: translateX(-0.5rem);
+    }
+    40%, 80% {
+        transform: translateX(0.5rem);
+    }
+}
+
+@keyframes tick {
+    from {
+        transform: scale(1.35);
+    }
+    40% {
+        transform: none;
+    }
+}
+
+@keyframes burst {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+    60% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) + 12vh)) rotate(var(--spin));
+    }
+}

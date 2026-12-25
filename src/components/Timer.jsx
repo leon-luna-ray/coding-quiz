@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const SECONDS = 30;
+const URGENT_SECONDS = 5;
 
 // Counts down to a fixed time, so it stays right when a background tab slows its timers.
 // It only exists while a question is waiting for an answer.
@@ -25,9 +26,12 @@ const Timer = ({ onTimeout }) => {
   }, []);
 
   return (
-    <div className="text-white text-center w-full">
+    <div className={`timer text-white text-center w-full ${timeLeft <= URGENT_SECONDS ? 'urgent' : ''}`}>
       <div className="label-text">Timer</div>
-      <div className="time-left h4 !leading-[140%]">{timeLeft} s</div>
+      <div className="time-left w-max mx-auto h4 !leading-[140%]">{timeLeft} s</div>
+      <div className="timer-bar" aria-hidden="true">
+        <span style={{ transform: `scaleX(${timeLeft / SECONDS})` }} />
+      </div>
     </div>
   );
 };

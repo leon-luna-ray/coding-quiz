@@ -43,4 +43,8 @@ export const gameReducer = (state, action) => {
   }
 };
 
+// Correct answers in a row, up to the latest one
+export const getStreak = ({ responses }) =>
+  responses.length - 1 - responses.findLastIndex(({ isCorrect }) => !isCorrect);
+
 export const getScore = ({ responses }) => responses.filter(({ isCorrect }) => isCorrect).length;

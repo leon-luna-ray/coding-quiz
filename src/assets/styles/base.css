@@ -2,6 +2,11 @@ body {
     @apply text-[1.25rem] font-extralight bg-slate font-space;
 }
 
+/* Only focused by script */
+h1:focus {
+    outline: none;
+}
+
 a {
     @apply hover:underline;
 }
